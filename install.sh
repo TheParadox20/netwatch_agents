@@ -282,14 +282,19 @@ step "Configuring the agent"
 
 [[ -f "${CONF_FILE}" ]] || die "Config file not found after install: ${CONF_FILE}"
 
-# Set (or replace, commented or not) a key=value pair in the conf file.
+# Set a key to a single active value in the conf file.
+#
+# Only *active* (uncommented) assignments are touched: every existing
+# uncommented "key=..." line is removed, then one clean line is appended.
+# Commented documentation and examples (e.g. "# ServerActive=127.0.0.1")
+# are left untouched, and the result always has exactly one active entry —
+# so re-running the installer is idempotent and won't create duplicates.
 set_conf() {
     local key="$1" value="$2"
-    if grep -Eq "^[#[:space:]]*${key}=" "${CONF_FILE}"; then
-        sed -i -E "s|^[#[:space:]]*${key}=.*|${key}=${value}|" "${CONF_FILE}"
-    else
-        printf '%s=%s\n' "${key}" "${value}" >> "${CONF_FILE}"
-    fi
+    # Delete any existing active assignment(s); leading whitespace is allowed,
+    # but a leading '#' is not, so commented examples are preserved.
+    sed -i -E "/^[[:space:]]*${key}=/d" "${CONF_FILE}"
+    printf '%s=%s\n' "${key}" "${value}" >> "${CONF_FILE}"
 }
 
 set_conf "Server"       "${TARGET}"
