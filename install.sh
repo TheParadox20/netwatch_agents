@@ -179,9 +179,9 @@ resolve_url() {
         rhel)
             PKG_TYPE="rpm"
             case "${OS_MAJOR}" in
-                8)  URL="https://download.netwatch.ai/agent/latest/linux/rhel8/netwatch-agent-7.0.27-1.el8.x86_64.rpm" ;;
-                9)  URL="https://download.netwatch.ai/agent/latest/linux/rhel9/netwatch-agent-7.0.27-1.el9.x86_64.rpm" ;;
-                10) URL="https://download.netwatch.ai/agent/latest/linux/rhel10/netwatch-agent-7.0.27-1.el10.x86_64.rpm" ;;
+                8)  URL="https://download.netwatch.ai/agent/latest/linux/rhel8/netwatch-agent-7.4.11-1.el8.x86_64.rpm" ;;
+                9)  URL="https://download.netwatch.ai/agent/latest/linux/rhel9/netwatch-agent-7.4.11-1.el9.x86_64.rpm" ;;
+                10) URL="https://download.netwatch.ai/agent/latest/linux/rhel10/netwatch-agent-7.4.11-1.el10.x86_64.rpm" ;;
                 *)  URL="" ;;
             esac
             ;;
